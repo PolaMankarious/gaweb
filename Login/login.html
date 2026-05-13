@@ -3,8 +3,39 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="general.css" />
     <link rel="stylesheet" href="login.css" />
     <title>Document</title>
   </head>
-  <body></body>
+  <body>
+    <form action="">
+      <label for="first_name">First Name</label>
+      <input type="text" id="first_name" placeholder="Pola" required />
+
+      <label for="second_name">Second Name</label>
+      <input type="text" id="second_name" placeholder="Magdy" required />
+
+      <label for="email">Email</label>
+      <input type="text" id="email" placeholder="name@example.com" required />
+
+      <label for="password">Password</label>
+      <input type="text" id="password" placeholder="***********" required />
+
+      <label for="dob">Date of Birth</label>
+      <input type="date" id="dob" name="dob" />
+
+      <label for="phone_number">Phone Number</label>
+      <input type="number" placeholder="+20XXXXXXXXX" />
+
+      <select id="Role" name="Role">
+        <option value="">Select your role</option>
+        <option value="student">Student</option>
+        <option value="teacher">Teacher</option>
+        <option value="admin">admin</option>
+      </select>
+
+      <button type="submit">Submit</button>
+      <input type="reset" value="Clear" />
+    </form>
+  </body>
 </html>
