@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>جاوب — Register</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ── Reset & base ─────────────────────────────────── */
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        font-size: 62.5%;
+      }
+
+      body {
+        min-height: 100vh;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 400;
+        line-height: 1;
+        color: #f3efda;
+        background-color: #3b142a;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ── Nav ─────────────────────────────────────────── */
+      nav {
+        padding: 2rem 4rem;
+        display: flex;
+        gap: 2rem;
+        justify-content: flex-end;
+        align-items: center;
+      }
+
+      nav a {
+        font-size: 1.8rem;
+        text-decoration: none;
+        font-weight: 600;
+        color: #f3efda;
+        border-radius: 5px;
+        padding: 1rem 1.2rem;
+        transition: background-color 0.2s ease;
+      }
+
+      nav a:first-child {
+        margin-right: auto;
+      }
+      nav a:last-child {
+        background-color: #ff319f;
+      }
+      nav a:hover {
+        background-color: #58374a;
+      }
+      nav a:last-child:hover {
+        background-color: #ff76bf;
+      }
+
+      /* ── Page layout ─────────────────────────────────── */
+      .page {
+        flex: 1;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 4rem 2rem 6rem;
+      }
+
+      /* ── Card ────────────────────────────────────────── */
+      .card {
+        width: 100%;
+        max-width: 58rem;
+        background-color: #4f1d38;
+        border-radius: 1.6rem;
+        padding: 4rem 4.8rem;
+        box-shadow: 0 12px 48px rgba(0, 0, 0, 0.45);
+        animation: fadeUp 0.45s ease both;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ── Card header ─────────────────────────────────── */
+      .card-header {
+        margin-bottom: 3.6rem;
+        text-align: center;
+      }
+
+      .card-header .brand {
+        font-family: "El Messiri", sans-serif;
+        font-weight: 900;
+        font-size: 5.2rem;
+        line-height: 1;
+      }
+
+      .card-header .tagline {
+        font-family: "Inter", sans-serif;
+        font-weight: 300;
+        font-size: 1.6rem;
+        color: #c9b8b8;
+        margin-top: 0.8rem;
+      }
+
+      /* ── Divider ─────────────────────────────────────── */
+      .divider {
+        border: none;
+        border-top: 1px solid #6b2e4e;
+        margin: 3.2rem 0;
+      }
+
+      /* ── Form grid ───────────────────────────────────── */
+      .form-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      .row-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.6rem;
+      }
+
+      /* ── Field ───────────────────────────────────────── */
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+
+      label {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #c9b8b8;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .required-star {
+        color: #ff319f;
+        margin-left: 2px;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="password"],
+      input[type="number"],
+      input[type="date"],
+      select {
+        width: 100%;
+        padding: 1.3rem 1.6rem;
+        background-color: #3b142a;
+        border: 2px solid #6b2e4e;
+        border-radius: 8px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 1.6rem;
+        font-weight: 500;
+        color: #f3efda;
+        outline: none;
+        transition:
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+        color-scheme: dark;
+        appearance: none;
+        -webkit-appearance: none;
+      }
+
+      input::placeholder {
+        color: #7a5063;
+        font-weight: 400;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: #ff319f;
+        box-shadow: 0 0 0 4px rgba(255, 49, 159, 0.18);
+      }
+
+      input.invalid,
+      select.invalid {
+        border-color: #ff319f !important;
+        box-shadow: 0 0 0 3px rgba(255, 49, 159, 0.2) !important;
+      }
+
+      /* select arrow */
+      .select-wrapper {
+        position: relative;
+      }
+
+      .select-wrapper::after {
+        content: "▾";
+        position: absolute;
+        right: 1.6rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #ff319f;
+        font-size: 1.4rem;
+        pointer-events: none;
+      }
+
+      select option {
+        background-color: #3b142a;
+      }
+
+      /* password toggle */
+      .input-wrapper {
+        position: relative;
+      }
+
+      .input-wrapper input {
+        padding-right: 4.8rem;
+      }
+
+      .toggle-pw {
+        position: absolute;
+        right: 1.4rem;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: #7a5063;
+        font-size: 1.6rem;
+        padding: 0;
+        line-height: 1;
+        transition: color 0.2s;
+      }
+
+      .toggle-pw:hover {
+        color: #ff319f;
+      }
+
+      /* hint text */
+      .field-hint {
+        font-size: 1.2rem;
+        color: #7a5063;
+        margin-top: 0.2rem;
+        line-height: 1.4;
+      }
+
+      /* ── Role pills ──────────────────────────────────── */
+      .role-pills {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .role-pills input[type="radio"] {
+        display: none;
+      }
+
+      .role-pills label {
+        cursor: pointer;
+        padding: 0.9rem 2rem;
+        border-radius: 99px;
+        border: 2px solid #6b2e4e;
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #c9b8b8;
+        text-transform: none;
+        letter-spacing: 0;
+        transition: all 0.2s ease;
+        background: transparent;
+      }
+
+      .role-pills input[type="radio"]:checked + label {
+        background-color: #ff319f;
+        border-color: #ff319f;
+        color: #f3efda;
+      }
+
+      .role-pills label:hover {
+        border-color: #ff319f;
+        color: #f3efda;
+      }
+
+      /* ── Terms ───────────────────────────────────────── */
+      .terms-row {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+      }
+
+      .terms-row input[type="checkbox"] {
+        width: 2rem;
+        height: 2rem;
+        flex-shrink: 0;
+        accent-color: #ff319f;
+        cursor: pointer;
+        border-radius: 4px;
+      }
+
+      .terms-row label {
+        font-size: 1.4rem;
+        font-weight: 500;
+        color: #c9b8b8;
+        text-transform: none;
+        letter-spacing: 0;
+        cursor: pointer;
+      }
+
+      .terms-row label a {
+        color: #ff319f;
+        text-decoration: underline;
+      }
+
+      /* ── Buttons ─────────────────────────────────────── */
+      .btn-row {
+        display: flex;
+        gap: 1.4rem;
+        margin-top: 0.8rem;
+      }
+
+      .submit-btn {
+        flex: 1;
+        padding: 1.5rem;
+        background-color: #ff319f;
+        color: #f3efda;
+        border: none;
+        border-radius: 8px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 1.7rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          background-color 0.2s ease,
+          transform 0.1s ease;
+      }
+
+      .submit-btn:hover {
+        background-color: #ff76bf;
+      }
+      .submit-btn:active {
+        transform: scale(0.98);
+      }
+
+      .reset-btn {
+        padding: 1.5rem 2.4rem;
+        background-color: transparent;
+        color: #c9b8b8;
+        border: 2px solid #6b2e4e;
+        border-radius: 8px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 1.6rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .reset-btn:hover {
+        border-color: #c9b8b8;
+        color: #f3efda;
+      }
+
+      /* ── Sign-in link ─────────────────────────────────── */
+      .signin-link {
+        text-align: center;
+        font-size: 1.4rem;
+        color: #c9b8b8;
+        margin-top: 2.4rem;
+      }
+
+      .signin-link a {
+        color: #ff319f;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .signin-link a:hover {
+        text-decoration: underline;
+      }
+
+      /* ── Banner ──────────────────────────────────────── */
+      .banner {
+        display: none;
+        margin-top: 2rem;
+        padding: 1.4rem 1.8rem;
+        border-radius: 8px;
+        font-size: 1.5rem;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+
+      .banner.success {
+        background: rgba(52, 211, 153, 0.12);
+        border: 1.5px solid #34d399;
+        color: #6effd3;
+      }
+
+      .banner.error {
+        background: rgba(255, 49, 159, 0.1);
+        border: 1.5px solid #ff319f;
+        color: #ff76bf;
+      }
+
+      /* ── Progress steps ──────────────────────────────── */
+      .steps {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        margin-bottom: 3.2rem;
+      }
+
+      .step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .step-dot {
+        width: 3.2rem;
+        height: 3.2rem;
+        border-radius: 50%;
+        border: 2px solid #6b2e4e;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #7a5063;
+        transition: all 0.3s ease;
+      }
+
+      .step.active .step-dot,
+      .step.done .step-dot {
+        background-color: #ff319f;
+        border-color: #ff319f;
+        color: #f3efda;
+      }
+
+      .step-label {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #7a5063;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+      }
+
+      .step.active .step-label,
+      .step.done .step-label {
+        color: #ff319f;
+      }
+
+      .step-line {
+        flex: 1;
+        height: 2px;
+        background: #6b2e4e;
+        margin: 0 0.8rem;
+        margin-bottom: 2.2rem;
+        max-width: 6rem;
+        transition: background 0.3s;
+      }
+
+      .step-line.done {
+        background: #ff319f;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Nav -->
+    <nav>
+      <a href="/homepage/hero.html">جاوب</a>
+      <a href="">Log in</a>
+      <a href="register.html">Sign Up</a>
+    </nav>
+
+    <!-- Page -->
+    <div class="page">
+      <div class="card">
+        <!-- Header -->
+        <div class="card-header">
+          <div class="brand">جاوب</div>
+          <p class="tagline">Create your account — it only takes a minute</p>
+        </div>
+
+        <!-- Steps indicator -->
+        <div class="steps">
+          <div class="step active" id="step1-dot">
+            <div class="step-dot">1</div>
+            <span class="step-label">Info</span>
+          </div>
+          <div class="step-line" id="line1"></div>
+          <div class="step" id="step2-dot">
+            <div class="step-dot">2</div>
+            <span class="step-label">Account</span>
+          </div>
+          <div class="step-line" id="line2"></div>
+          <div class="step" id="step3-dot">
+            <div class="step-dot">3</div>
+            <span class="step-label">Role</span>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <form id="reg-form" novalidate>
+          <!-- ── Step 1: Personal Info ── -->
+          <div id="step-1">
+            <div class="form-grid">
+              <div class="row-2">
+                <div class="field">
+                  <label for="first_name"
+                    >First Name <span class="required-star">*</span></label
+                  >
+                  <input
+                    type="text"
+                    id="first_name"
+                    name="first_name"
+                    placeholder="Pola"
+                    autocomplete="given-name"
+                  />
+                </div>
+                <div class="field">
+                  <label for="second_name"
+                    >Last Name <span class="required-star">*</span></label
+                  >
+                  <input
+                    type="text"
+                    id="second_name"
+                    name="second_name"
+                    placeholder="Magdy"
+                    autocomplete="family-name"
+                  />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="dob">Date of Birth</label>
+                <input type="date" id="dob" name="dob" />
+              </div>
+
+              <div class="field">
+                <label for="phone_number">Phone Number</label>
+                <input
+                  type="text"
+                  id="phone_number"
+                  name="phone_number"
+                  placeholder="+20 1XX XXX XXXX"
+                  autocomplete="tel"
+                />
+                <span class="field-hint">Egyptian format: +201XXXXXXXXX</span>
+              </div>
+            </div>
+
+            <hr class="divider" />
+            <div class="btn-row">
+              <button type="button" class="submit-btn" onclick="goToStep(2)">
+                Next →
+              </button>
+            </div>
+          </div>
+
+          <!-- ── Step 2: Account Credentials ── -->
+          <div id="step-2" style="display: none">
+            <div class="form-grid">
+              <div class="field">
+                <label for="email"
+                  >Email Address <span class="required-star">*</span></label
+                >
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="name@example.com"
+                  autocomplete="email"
+                />
+              </div>
+
+              <div class="field">
+                <label for="password"
+                  >Password <span class="required-star">*</span></label
+                >
+                <div class="input-wrapper">
+                  <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="At least 8 characters"
+                    autocomplete="new-password"
+                  />
+                  <button
+                    type="button"
+                    class="toggle-pw"
+                    onclick="togglePw('password', this)"
+                    aria-label="Show password"
+                  >
+                    👁
+                  </button>
+                </div>
+                <span class="field-hint"
+                  >Min 8 characters, include a number</span
+                >
+              </div>
+
+              <div class="field">
+                <label for="confirm_password"
+                  >Confirm Password <span class="required-star">*</span></label
+                >
+                <div class="input-wrapper">
+                  <input
+                    type="password"
+                    id="confirm_password"
+                    name="confirm_password"
+                    placeholder="Repeat your password"
+                    autocomplete="new-password"
+                  />
+                  <button
+                    type="button"
+                    class="toggle-pw"
+                    onclick="togglePw('confirm_password', this)"
+                    aria-label="Show password"
+                  >
+                    👁
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <hr class="divider" />
+            <div class="btn-row">
+              <button type="button" class="reset-btn" onclick="goToStep(1)">
+                ← Back
+              </button>
+              <button type="button" class="submit-btn" onclick="goToStep(3)">
+                Next →
+              </button>
+            </div>
+          </div>
+
+          <!-- ── Step 3: Role ── -->
+          <div id="step-3" style="display: none">
+            <div class="form-grid">
+              <div class="field">
+                <label
+                  >Select Your Role <span class="required-star">*</span></label
+                >
+                <div class="role-pills">
+                  <input
+                    type="radio"
+                    id="role_student"
+                    name="role"
+                    value="student"
+                  />
+                  <label for="role_student">🎓 Student</label>
+
+                  <input
+                    type="radio"
+                    id="role_teacher"
+                    name="role"
+                    value="teacher"
+                  />
+                  <label for="role_teacher">📚 Teacher</label>
+
+                  <input
+                    type="radio"
+                    id="role_admin"
+                    name="role"
+                    value="admin"
+                  />
+                  <label for="role_admin">⚙️ Admin</label>
+                </div>
+              </div>
+
+              <div class="terms-row">
+                <input type="checkbox" id="terms" name="terms" />
+                <label for="terms">
+                  I agree to the <a href="#">Terms of Service</a> and
+                  <a href="#">Privacy Policy</a>
+                </label>
+              </div>
+            </div>
+
+            <hr class="divider" />
+            <div class="btn-row">
+              <button type="button" class="reset-btn" onclick="goToStep(2)">
+                ← Back
+              </button>
+              <button type="submit" class="submit-btn">
+                Create Account 🎉
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="banner" id="banner"></div>
+
+        <p class="signin-link">
+          Already have an account? <a href="#">Log in</a>
+        </p>
+      </div>
+    </div>
+
+    <script>
+      let currentStep = 1;
+
+      // ── Step navigation ──────────────────────────────
+      function goToStep(n) {
+        if (n > currentStep && !validateStep(currentStep)) return;
+
+        document.getElementById(`step-${currentStep}`).style.display = "none";
+        document.getElementById(`step-${n}`).style.display = "block";
+
+        // Update step dots
+        for (let i = 1; i <= 3; i++) {
+          const dot = document.getElementById(`step${i}-dot`);
+          dot.classList.remove("active", "done");
+          if (i < n) dot.classList.add("done");
+          if (i === n) dot.classList.add("active");
+        }
+
+        // Update connecting lines
+        document.getElementById("line1").classList.toggle("done", n > 1);
+        document.getElementById("line2").classList.toggle("done", n > 2);
+
+        currentStep = n;
+        hideBanner();
+      }
+
+      // ── Validation ───────────────────────────────────
+      function validateStep(step) {
+        if (step === 1) {
+          const fn = document.getElementById("first_name");
+          const sn = document.getElementById("second_name");
+          let ok = true;
+          if (!fn.value.trim()) {
+            markInvalid(fn);
+            ok = false;
+          }
+          if (!sn.value.trim()) {
+            markInvalid(sn);
+            ok = false;
+          }
+          if (!ok) {
+            showBanner("Please enter your first and last name.", "error");
+          }
+          return ok;
+        }
+
+        if (step === 2) {
+          const email = document.getElementById("email");
+          const pw = document.getElementById("password");
+          const cpw = document.getElementById("confirm_password");
+          let ok = true;
+
+          if (!email.value.trim() || !email.value.includes("@")) {
+            markInvalid(email);
+            ok = false;
+          }
+          if (pw.value.length < 8) {
+            markInvalid(pw);
+            ok = false;
+          }
+          if (cpw.value !== pw.value) {
+            markInvalid(cpw);
+            ok = false;
+            showBanner("Passwords don't match.", "error");
+            return false;
+          }
+          if (!ok) {
+            showBanner("Please fix the highlighted fields.", "error");
+          }
+          return ok;
+        }
+
+        return true;
+      }
+
+      // ── Form submit ──────────────────────────────────
+      document
+        .getElementById("reg-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const role = document.querySelector('input[name="role"]:checked');
+          const terms = document.getElementById("terms");
+
+          if (!role) {
+            showBanner("Please select a role.", "error");
+            return;
+          }
+          if (!terms.checked) {
+            showBanner("You must agree to the Terms of Service.", "error");
+            return;
+          }
+
+          // ✅ All good — collect data
+          const data = {
+            firstName: document.getElementById("first_name").value.trim(),
+            lastName: document.getElementById("second_name").value.trim(),
+            dob: document.getElementById("dob").value,
+            phone: document.getElementById("phone_number").value.trim(),
+            email: document.getElementById("email").value.trim(),
+            role: role.value,
+          };
+
+          console.log("Registration data:", data);
+          // 👉 Replace with your Supabase insert call here
+
+          showBanner(
+            `Welcome, ${data.firstName}! 🎉 Your account has been created.`,
+            "success",
+          );
+
+          // Optionally reset after 2s
+          setTimeout(() => {
+            document.getElementById("reg-form").reset();
+            goToStep(1);
+          }, 3000);
+        });
+
+      // ── Helpers ──────────────────────────────────────
+      function markInvalid(el) {
+        el.classList.add("invalid");
+        el.addEventListener("input", () => el.classList.remove("invalid"), {
+          once: true,
+        });
+      }
+
+      function showBanner(msg, type) {
+        const b = document.getElementById("banner");
+        b.textContent = msg;
+        b.className = "banner " + type;
+        b.style.display = "block";
+      }
+
+      function hideBanner() {
+        document.getElementById("banner").style.display = "none";
+      }
+
+      function togglePw(id, btn) {
+        const input = document.getElementById(id);
+        input.type = input.type === "password" ? "text" : "password";
+        btn.textContent = input.type === "password" ? "👁" : "🙈";
+      }
+    </script>
+  </body>
+</html>
